@@ -7,6 +7,21 @@
 
 All notable changes to this project are documented in this file.
 
+## v1.0.0 (fork) - 2026-12-29
+### Added
+- "My participations" menu: your letter, the letter of the person you drew, and two chats
+- Editable letter to your Secret Santa, who gets an email after every change
+- Anonymous chat with your Secret Santa, and chat with the person you drew
+- Final date per list: letters are locked 10 days before
+- Archived lists are read-only for participants
+- Guests without an account get a personal secret link by email
+- Administrators manage every list and can see draw results, letters and chats
+- French and Spanish translations, German translation extended
+
+### Changed
+- Participants and administrators can see more than in 0.3.0, see the privacy note in the README
+
+
 ## v0.3.0 - 2026-12-07
 ### Added
 - "Import exclusions" can also copy the excluded partners (e.g. couples) set by hand in another list. Participants are matched by their account or email address, and the copied exclusions can be changed afterwards.

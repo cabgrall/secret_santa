@@ -6,9 +6,25 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	  xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>secret_santa</id>
-	<name>Secret Santa</name>
-	<summary>🧑‍🎄 Organize a secret gift exchange</summary>
-	<description><![CDATA[Organize a Secret Santa gift exchange ("Wichteln") with Nextcloud users and external guests.
+	<name>Secret Santa – Letters and chats</name>
+	<summary>🧑‍🎄 Organize a secret gift exchange, with letters and anonymous chats</summary>
+	<summary lang="fr">🧑‍🎄 Échange de cadeaux avec lettres et discussions anonymes</summary>
+	<description><![CDATA[Modified version (fork) of Secret Santa 0.3.0 by Ferdinand Thiessen.
+
+Added in this version:
+
+- "My participations" menu: your letter, the letter of the person you drew, and two chats
+- Editable letter to your Secret Santa, who gets an email after every change
+- Anonymous chat with your Secret Santa, and chat with the person you drew
+- Final date per list: letters are locked 10 days before
+- Archived lists are read-only for participants
+- Guests without an account get a personal secret link by email
+- Administrators manage every list and can see draw results, letters and chats
+- French and Spanish translations, German translation extended
+
+Original features:
+
+Organize a Secret Santa gift exchange ("Wichteln") with Nextcloud users and external guests.
 
 - Create lists of participants, both Nextcloud users and guests by name and email
 - Write the email every participant receives
@@ -18,23 +34,19 @@
 - Archive the lists of past gift exchanges, they are hidden from the navigation and can no longer be changed
 - Share lists with groups to organize the gift exchange together
 ]]></description>
-	<version>0.6.2</version>
+	<version>1.0.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="opensource@fthiessen.de" homepage="https://github.com/susnux/secret_santa">Ferdinand Thiessen</author>
+	<author homepage="https://github.com/cabgrall">Christophe Abgrall</author>
 	<namespace>SecretSanta</namespace>
 	<documentation>
-		<user>https://github.com/susnux/secret_santa/blob/main/docs/user-guide.md</user>
+		<user>https://github.com/cabgrall/secret_santa#readme</user>
 	</documentation>
 	<category>organization</category>
 	<category>games</category>
-	<website>https://github.com/susnux/secret_santa</website>
-	<bugs>https://github.com/susnux/secret_santa/issues</bugs>
-	<repository type="git">https://github.com/susnux/secret_santa.git</repository>
-	<screenshot>https://raw.githubusercontent.com/susnux/secret_santa/main/docs/screenshots/demo.webp</screenshot>
-	<screenshot>https://raw.githubusercontent.com/susnux/secret_santa/main/docs/screenshots/participants.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/susnux/secret_santa/main/docs/screenshots/exclusions.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/susnux/secret_santa/main/docs/screenshots/email.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/susnux/secret_santa/main/docs/screenshots/draw.png</screenshot>
+	<website>https://github.com/cabgrall/secret_santa</website>
+	<bugs>https://github.com/cabgrall/secret_santa/issues</bugs>
+	<repository type="git">https://github.com/cabgrall/secret_santa.git</repository>
 	<dependencies>
 		<php min-version="8.3" />
 		<nextcloud min-version="35" max-version="36"/>

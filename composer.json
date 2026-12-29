@@ -6,6 +6,9 @@
 		{
 			"name": "Ferdinand Thiessen",
 			"email": "opensource@fthiessen.de"
+		},
+		{
+			"name": "Christophe Abgrall"
 		}
 	],
 	"autoload": {

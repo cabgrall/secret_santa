@@ -3,7 +3,27 @@
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# 🧑‍🎄 Secret Santa
+# 🧑‍🎄 Secret Santa – Letters and chats
+
+> **This is a modified version (fork)** of [susnux/secret_santa](https://github.com/susnux/secret_santa) 0.3.0 by Ferdinand Thiessen.
+> It is not maintained or endorsed by the original author. It was developed with the help of an AI (Claude).
+
+## Added since 0.3.0
+
+- "My participations" menu: your letter, the letter of the person you drew, and two chats
+- Editable letter to your Secret Santa, who gets an email after every change
+- Anonymous chat with your Secret Santa, and chat with the person you drew
+- Final date per list: letters are locked 10 days before
+- Archived lists are read-only for participants
+- Guests without an account get a personal secret link by email
+- Administrators manage every list and can see draw results, letters and chats
+- French and Spanish translations, German translation extended
+
+**Privacy:** unlike the original app, Nextcloud administrators can see who drew whom, all letters and all chats.
+
+**Installation:** this version keeps the app id `secret_santa`, so it replaces the original app. Build it with `npm ci && npm run build`, copy it to `custom_apps/secret_santa`, then run `occ app:enable secret_santa` and `occ upgrade`.
+
+**Status:** tests were not updated for the new features. The user guide describes the original app only.
 
 Organize a Secret Santa gift exchange ("Wichteln") in Nextcloud.
 
