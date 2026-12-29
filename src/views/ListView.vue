@@ -15,6 +15,7 @@ import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
 import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
+import DeadlineSection from '../components/DeadlineSection.vue'
 import DrawSection from '../components/DrawSection.vue'
 import MailSection from '../components/MailSection.vue'
 import ParticipantsSection from '../components/ParticipantsSection.vue'
@@ -122,6 +123,7 @@ async function unarchive() {
 			</NcButton>
 		</NcNoteCard>
 		<NcNoteCard v-if="unarchiveError" type="error" :text="unarchiveError" />
+		<DeadlineSection :listId="list.id" :archived="list.archivedAt !== null" />
 		<ParticipantsSection
 			v-model:exclusions="exclusions"
 			:list="list"

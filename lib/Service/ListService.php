@@ -62,7 +62,7 @@ final class ListService {
 	 */
 	public function get(string $id, string $userId): SecretSantaList {
 		$list = $this->listMapper->getList($id);
-		if ($list->getOwner() !== $userId && !$this->isSharedWithUser($list, $userId)) {
+		if ($list->getOwner() !== $userId && !$this->groupManager->isAdmin($userId) && !$this->isSharedWithUser($list, $userId)) {
 			throw new DoesNotExistException('List not found');
 		}
 		return $list;
@@ -72,7 +72,7 @@ final class ListService {
 	 * Check if the user owns the list, only the owner can delete and share it.
 	 */
 	public function isOwner(SecretSantaList $list, string $userId): bool {
-		return $list->getOwner() === $userId;
+		return $list->getOwner() === $userId || $this->groupManager->isAdmin($userId);
 	}
 
 	/**

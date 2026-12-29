@@ -23,6 +23,14 @@ final class PageController extends Controller {
 
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/letters')]
+	#[FrontpageRoute(verb: 'GET', url: '/letters/{listId}/{page}', postfix: 'page')]
+	public function exchange(): TemplateResponse {
+		return $this->index();
+	}
+
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/')]
 	public function index(): TemplateResponse {
 		Util::addScript($this->appName, 'secret_santa-main');
@@ -59,5 +67,13 @@ final class PageController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/{listId}', requirements: ['listId' => '\d+'])]
 	public function showList(): TemplateResponse {
 		return $this->index();
+	}
+
+	#[\OCP\AppFramework\Http\Attribute\PublicPage]
+	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/guest/{token}')]
+	public function guest(string $token): \OCP\AppFramework\Http\Template\PublicTemplateResponse {
+		Util::addScript($this->appName, 'secret_santa-guest');
+		return new \OCP\AppFramework\Http\Template\PublicTemplateResponse($this->appName, 'guest');
 	}
 }

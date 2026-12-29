@@ -19,7 +19,7 @@ import TakeOverListDialog from './TakeOverListDialog.vue'
 import { fetchShares, searchGroups, shareList, unshareList } from '../api/index.ts'
 import { getOcsErrorMessage } from '../utils/errors.ts'
 import { PLAIN_TEXT } from '../utils/l10n.ts'
-import { isOwnList } from '../utils/lists.ts'
+import { canManage } from '../utils/lists.ts'
 import logger from '../utils/logger.ts'
 
 const props = defineProps<{
@@ -33,7 +33,7 @@ const emit = defineEmits<{
 const shares = ref<IShare[]>([])
 const error = ref('')
 
-const isOwner = computed(() => isOwnList(props.list))
+const isOwner = computed(() => canManage(props.list))
 
 const description = computed(() => {
 	if (isOwner.value) {

@@ -20,12 +20,23 @@ import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble'
 import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
 import ArchiveListDialog from '../components/ArchiveListDialog.vue'
 import DeleteListDialog from '../components/DeleteListDialog.vue'
+import ExchangeNavigation from '../components/ExchangeNavigation.vue'
+import NcAppNavigationCaption from '@nextcloud/vue/components/NcAppNavigationCaption'
+import { getCurrentUser } from '@nextcloud/auth'
+import { entries } from '../store/exchange.ts'
 import ListDialog from '../components/ListDialog.vue'
 import { useListsStore } from '../store/lists.ts'
 import { PLAIN_TEXT } from '../utils/l10n.ts'
-import { isOwnList } from '../utils/lists.ts'
+import { canManage, isOwnList } from '../utils/lists.ts'
 
 const store = useListsStore()
+const isAdmin = getCurrentUser()?.isAdmin === true
+const adminPages = [
+	['letters', t('secret_santa', 'Letters')],
+	['chats', t('secret_santa', 'Chats')],
+	['draws', t('secret_santa', 'Draw results')],
+]
+const isDrawn = (listId: string) => entries.value.some((entry) => entry.listId === listId && entry.pairs !== null)
 const route = useRoute()
 const router = useRouter()
 
@@ -103,6 +114,8 @@ async function remove(list: ISecretSantaList) {
 				<NcIconSvgWrapper :path="mdiPlus" />
 			</template>
 		</NcAppNavigationNew>
+		<ExchangeNavigation />
+		<NcAppNavigationCaption :name="t('secret_santa', 'Your lists')" />
 		<NcAppNavigationList :aria-label="t('secret_santa', 'Your lists')">
 			<NcAppNavigationItem
 				v-if="store.failed"
@@ -133,7 +146,7 @@ async function remove(list: ISecretSantaList) {
 						</template>
 						{{ t('secret_santa', 'Archive') }}
 					</NcActionButton>
-					<NcActionButton v-if="isOwnList(list)" closeAfterClick @click="remove(list)">
+					<NcActionButton v-if="canManage(list)" closeAfterClick @click="remove(list)">
 						<template #icon>
 							<NcIconSvgWrapper :path="mdiTrashCan" />
 						</template>
@@ -142,6 +155,41 @@ async function remove(list: ISecretSantaList) {
 				</template>
 			</NcAppNavigationItem>
 		</NcAppNavigationList>
+		<template v-if="isAdmin && store.lists.length">
+			<NcAppNavigationCaption :name="t('secret_santa', 'Administration: all lists')" />
+			<NcAppNavigationList style="height: auto; flex: 0 1 auto; max-height: 35%">
+				<NcAppNavigationItem
+					v-for="list in store.lists"
+					:key="list.id"
+					:name="list.archivedAt === null ? list.name : t('secret_santa', '{name} - Archived', { name: list.name }, PLAIN_TEXT)"
+					:title="getSharedHint(list)"
+					:to="{ name: 'list', params: { listId: list.id } }"
+					:allowCollapse="isDrawn(list.id)"
+					:open="route.params.listId === list.id">
+					<template #icon>
+						<NcIconSvgWrapper :path="mdiAccountGroupOutline" />
+					</template>
+					<template v-if="isDrawn(list.id)" #default>
+						<NcAppNavigationItem
+							v-for="[page, label] in adminPages"
+							:key="page"
+							:name="label"
+							:to="{ name: 'letters', params: { listId: list.id, page } }" />
+					</template>
+					<template #actions>
+						<NcActionButton closeAfterClick @click="rename(list)">
+							{{ t('secret_santa', 'Rename') }}
+						</NcActionButton>
+						<NcActionButton v-if="list.archivedAt === null" closeAfterClick @click="archive(list)">
+							{{ t('secret_santa', 'Archive') }}
+						</NcActionButton>
+						<NcActionButton closeAfterClick @click="remove(list)">
+							{{ t('secret_santa', 'Delete') }}
+						</NcActionButton>
+					</template>
+				</NcAppNavigationItem>
+			</NcAppNavigationList>
+		</template>
 		<template #footer>
 			<NcAppNavigationList>
 				<NcAppNavigationItem

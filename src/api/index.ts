@@ -30,6 +30,11 @@ async function ocsData<T>(request: Promise<AxiosResponse<OCSResponse<T>>>): Prom
 	return data.ocs.data
 }
 
+/** Get all lists, for administrators only */
+export function fetchAllLists(): Promise<ISecretSantaList[]> {
+	return ocsData(axios.get(apiUrl('admin/lists')))
+}
+
 /**
  * Get the lists of the current user
  */

@@ -12,6 +12,15 @@ import { getCurrentUser } from '@nextcloud/auth'
  *
  * @param list - The list
  */
+export function canManage(list: ISecretSantaList): boolean {
+	return isOwnList(list) || getCurrentUser()?.isAdmin === true
+}
+
+/**
+ * Check if the current user is the owner of the list
+ *
+ * @param list - The list
+ */
 export function isOwnList(list: ISecretSantaList): boolean {
 	return list.owner !== null && list.owner === getCurrentUser()?.uid
 }

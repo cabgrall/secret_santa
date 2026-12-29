@@ -88,11 +88,31 @@ final class PairingMapper {
 		$qb->delete(self::TABLE_NAME)
 			->where($qb->expr()->eq('giver_id', $qb->createNamedParameter($participant->getId())))
 			->executeStatement();
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('secret_santa_tokens')
+			->where($qb->expr()->eq('participant_id', $qb->createNamedParameter($participant->getId())))
+			->executeStatement();
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('secret_santa_msgs')
+			->where($qb->expr()->eq('giver_id', $qb->createNamedParameter($participant->getId())))
+			->executeStatement();
 	}
 
 	public function deleteByList(SecretSantaList $list): void {
 		$qb = $this->db->getQueryBuilder();
 		$qb->delete(self::TABLE_NAME)
+			->where($qb->expr()->eq('list_id', $qb->createNamedParameter($list->getId())))
+			->executeStatement();
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('secret_santa_dates')
+			->where($qb->expr()->eq('list_id', $qb->createNamedParameter($list->getId())))
+			->executeStatement();
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('secret_santa_tokens')
+			->where($qb->expr()->eq('list_id', $qb->createNamedParameter($list->getId())))
+			->executeStatement();
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('secret_santa_msgs')
 			->where($qb->expr()->eq('list_id', $qb->createNamedParameter($list->getId())))
 			->executeStatement();
 	}

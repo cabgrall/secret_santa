@@ -29,6 +29,7 @@ final class NotificationService {
 
 	/** @psalm-suppress PossiblyUnusedMethod Created by the DI container */
 	public function __construct(
+		private \OCP\IURLGenerator $urlGenerator,
 		private IL10N $l10n,
 		private IMailer $mailer,
 		private IUserManager $userManager,
@@ -66,6 +67,10 @@ final class NotificationService {
 			$template->addBodyText($this->l10n->t('This email was sent to a different email address before. If you do not know why, contact the organizer of the Secret Santa.'));
 		}
 
+		if ($giver->link !== null) {
+			$template->addBodyButton($this->l10n->t('My letter and chats'), $giver->link);
+		}
+
 		$this->sendTemplate($list, $giver, $template);
 	}
 
@@ -101,6 +106,31 @@ final class NotificationService {
 	 *
 	 * @throws RuntimeException If the email could not be sent
 	 */
+	/** Notify about a letter or message in the language of the recipient, without ever naming the santa */
+	public function sendMessageNotice(SecretSantaList $list, Recipient $to, string $kind, ?string $userId): void {
+		$factory = \OCP\Server::get(\OCP\L10N\IFactory::class);
+		$user = $userId === null ? null : \OCP\Server::get(\OCP\IUserManager::class)->get($userId);
+		$l = $factory->get('secret_santa', $user === null ? null : $factory->getUserLanguage($user));
+		$subject = match ($kind) {
+			'letter' => $l->t('A letter to your Secret Santa was written or changed'),
+			'santa' => $l->t('Your Secret Santa wrote to you'),
+			default => $l->t('New message for you as Secret Santa'),
+		};
+		$template = $this->mailer->createEMailTemplate('secret_santa.Message');
+		$template->setSubject($subject . ' (' . $list->getName() . ')');
+		$template->addHeader();
+		$template->addHeading($subject);
+		$template->addBodyButton($l->t('Read in Nextcloud'), $to->link ?? $this->urlGenerator->linkToRouteAbsolute('secret_santa.page.exchange'));
+		$template->addFooter();
+		$message = $this->mailer->createMessage();
+		$message->setFrom([Util::getDefaultEmailAddress('noreply') => 'Secret Santa']);
+		$message->setTo([$to->email => $to->displayName]);
+		$message->useTemplate($template);
+		if ($this->mailer->send($message) !== []) {
+			throw new RuntimeException('The email could not be delivered.');
+		}
+	}
+
 	private function sendTemplate(SecretSantaList $list, Recipient $to, IEMailTemplate $template): void {
 		$ownerId = $list->getOwner();
 		$owner = $ownerId === null ? null : $this->userManager->get($ownerId);

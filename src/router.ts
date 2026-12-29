@@ -15,6 +15,7 @@ const ListView = () => import('./views/ListView.vue')
 export const routes = [
 	{ path: '/', name: 'root', component: EmptyView },
 	{ path: '/not-found', name: 'not-found', component: EmptyView },
+	{ path: '/letters/:listId?/:page?', name: 'letters', component: () => import('./views/ExchangeView.vue') },
 	{ path: '/archived', name: 'archived', component: ArchivedListsView },
 	{
 		path: '/:listId(\\d+)',

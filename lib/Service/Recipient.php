@@ -17,6 +17,8 @@ final readonly class Recipient {
 	public function __construct(
 		public string $displayName,
 		public string $email,
+		/** Personal link, only set for guests */
+		public ?string $link = null,
 	) {
 	}
 }

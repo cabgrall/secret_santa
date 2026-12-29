@@ -22,7 +22,7 @@ import { unarchiveList } from '../api/index.ts'
 import { useListsStore } from '../store/lists.ts'
 import { getOcsErrorMessage } from '../utils/errors.ts'
 import { PLAIN_TEXT } from '../utils/l10n.ts'
-import { isOwnList } from '../utils/lists.ts'
+import { canManage, isOwnList } from '../utils/lists.ts'
 import logger from '../utils/logger.ts'
 
 const store = useListsStore()
@@ -101,7 +101,7 @@ async function remove(list: ISecretSantaList) {
 						</template>
 						{{ t('secret_santa', 'Unarchive') }}
 					</NcActionButton>
-					<NcActionButton v-if="isOwnList(list)" closeAfterClick @click="remove(list)">
+					<NcActionButton v-if="canManage(list)" closeAfterClick @click="remove(list)">
 						<template #icon>
 							<NcIconSvgWrapper :path="mdiTrashCan" />
 						</template>

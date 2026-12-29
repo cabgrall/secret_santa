@@ -155,7 +155,7 @@ final class ParticipantService {
 	public function getRecipient(Participant $participant): Recipient {
 		$userId = $participant->getUserId();
 		if ($userId === null) {
-			return new Recipient($participant->getDisplayName() ?? '', $participant->getEmail() ?? '');
+			return new Recipient($participant->getDisplayName() ?? '', $participant->getEmail() ?? '', \OCP\Server::get(GuestLinks::class)->getLink($participant));
 		}
 
 		$user = $this->userManager->get($userId);

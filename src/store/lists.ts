@@ -7,7 +7,8 @@ import type { ISecretSantaList } from '../models/types.ts'
 
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { fetchLists } from '../api/index.ts'
+import { getCurrentUser } from '@nextcloud/auth'
+import { fetchAllLists, fetchLists } from '../api/index.ts'
 import logger from '../utils/logger.ts'
 
 export const useListsStore = defineStore('secret_santa-lists', () => {
@@ -15,10 +16,13 @@ export const useListsStore = defineStore('secret_santa-lists', () => {
 	const loaded = ref(false)
 	const failed = ref(false)
 
-	const activeLists = computed(() => lists.value.filter(({ archivedAt }) => archivedAt === null))
+	/** Lists of others an administrator manages, shown in their own menu */
+	const managedIds = ref(new Set<string>())
+	const managedLists = computed(() => lists.value.filter(({ id }) => managedIds.value.has(id)))
+	const activeLists = computed(() => lists.value.filter(({ id, archivedAt }) => archivedAt === null && !managedIds.value.has(id)))
 	/** The archived lists, the latest archived first */
 	const archivedLists = computed(() => lists.value
-		.filter(({ archivedAt }) => archivedAt !== null)
+		.filter(({ id, archivedAt }) => archivedAt !== null && !managedIds.value.has(id))
 		.sort((a, b) => (b.archivedAt ?? 0) - (a.archivedAt ?? 0)))
 
 	/**
@@ -27,7 +31,11 @@ export const useListsStore = defineStore('secret_santa-lists', () => {
 	async function load() {
 		failed.value = false
 		try {
-			lists.value = await fetchLists()
+			const own = await fetchLists()
+			const all = getCurrentUser()?.isAdmin ? await fetchAllLists() : []
+			const others = all.filter(({ id }) => !own.some((list) => list.id === id))
+			managedIds.value = new Set(others.map(({ id }) => id))
+			lists.value = [...own, ...others]
 			loaded.value = true
 		} catch (error) {
 			logger.error('Failed to load the lists', { error })
@@ -64,6 +72,7 @@ export const useListsStore = defineStore('secret_santa-lists', () => {
 	return {
 		lists,
 		activeLists,
+		managedLists,
 		archivedLists,
 		loaded,
 		failed,
